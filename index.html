@@ -5,7 +5,10 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
   <link rel="preconnect" href="https://track.bagcraftpatterns.online" crossorigin>
   <link rel="preconnect" href="https://connect.facebook.net" crossorigin>
+  <link rel="dns-prefetch" href="https://checkout.bagcraftpatterns.online">
+  <script src="https://track.bagcraftpatterns.online/api/t/tracker.js?tid=1274ff84-a705-4443-a73f-b2858cfae5ec" async></script>
   <link rel="preload" as="script" href="https://connect.facebook.net/en_US/fbevents.js">
+  <link rel="preload" as="image" href="assets/hero-mockup.webp" imagesrcset="assets/hero-mobile-600-v1.webp 600w, assets/hero-mobile-720-v2.webp 720w, assets/hero-mockup.webp 760w" imagesizes="(max-width: 1012px) calc(100vw - 20px), 780px" fetchpriority="high" type="image/webp">
   <title>BagCraft PRO™ | +200 Canvas &amp; Tote Bag Sewing Patterns (Printable PDF)</title>
   <meta name="description" content="Sew stunning, boutique-quality canvas bags and totes at home. +200 modern printable PDF patterns with pre-included seam allowances and zero-bulk corner templates.">
   <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
@@ -24,9 +27,6 @@
   <meta name="twitter:description" content="Sew boutique-quality canvas bags &amp; totes on your home sewing machine. +200 printable PDF patterns with seam allowances included.">
   <meta name="twitter:image" content="https://bagcraftpatterns.online/assets/hero-mockup.webp">
 
-  <script src="https://track.bagcraftpatterns.online/api/t/tracker.js?tid=1274ff84-a705-4443-a73f-b2858cfae5ec" async></script>
-  
-  <link rel="preload" as="image" href="assets/hero-mockup.webp" imagesrcset="assets/hero-mobile-600-v1.webp 600w, assets/hero-mobile-720-v2.webp 720w, assets/hero-mobile-900-v1.webp 900w, assets/hero-mockup.webp 1200w" imagesizes="(max-width: 1012px) calc(100vw - 32px), 980px" fetchpriority="high" type="image/webp">
 
 
   <link rel="preload" as="font" href="assets/fonts/fraunces-normal-latin-v2.woff2" type="font/woff2" crossorigin>
@@ -365,6 +365,33 @@
       padding: 0;
     }
 
+    .hero-mockup-wrap::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background-image: url("data:image/webp;base64,UklGRtQEAABXRUJQVlA4WAoAAAAQAAAALwAALwAAQUxQSBkCAAABoERtmyHJ+jIzerzzzMq2bdu2bdu2bXtl27Z5baMi/vgWxRuru4yICQDgK+UjatqCtXrMWJUFnodUS+b3rV8kAyJ7SikfMSZlLtF06PKjD78NkWRrqAClSdJ8/+DwvO5VsqZEdA9Zh248/+5PRrXyjxkPpdDd/GMsI4e+uL5rctvc8ACFqQy3Rmsj1pKaO8KWUJO0YrQWRrwKP6yz/tuIZYyG1+EFOEnD6FaM/ttsgAICVKEwduGXqYCkd5QYwjX7hvnIqWljs9TZgRwh2jiEFREAHlJ/RYmNwuoqaETD2C3/yAQPgIc7NHFodgfGUschfOohPMAh6jiEx1vWOE0Th+YRBGEKi+JKsOZsqEgDEiBGbAI6Rwq8upS4EmpZCgHgK4VcQvvfWf6WAR7CVZ5fXRA+hq+U32DLxTe/Ch00PJYMAPbT3X/eX9w0ocx0/a9YRyJu70VDZ8X8o0fVoXWHFDYvYui0FM/0E607lj9mTHpNcUf4LMB1lwxPA0dp3NHcCBygdmkysM2tAcB6t7oAy1wybA4sd6uxY8JawDK3qgMrXTJsCMxzSbMDkPF7WofaAym+oriV+mvX0nxL61bKLyn/c3zhVDsg1dcmZMJFrJiIItaaiCKWNBFFbIid4CW9pcuN4aPCgmkTRgzu3btD0xpTdq2ZO3nkgM7N69dcvn3p9HFDu7eoV6nmxh0rZo4f0rN1verlkgEAVlA4IJQCAACwCwCdASowADAAPtFSoU0oJKMiNUqpABoJYgDBD/9G5nbcaCwWzhKlHfThRVn3nrHUH0bQpplELld4L1CLhbe/E4bPLx9meueRZOmUwUNoUSXjunF4NKNujrnt7ud8MB3/xOEdYAAA/tUJSDNFMTX3nb6auzgJnBCNzy6ei6H4Pybp0OenetNp4Dl1n1y0oBziolJIvCv2C366HbuyitqxHCsuVTvtaZXE7Fo7awpiLaDJWtLsyjkqyijFnk9EaHsmHULS+Cxi+4PhHbFbLa3I+HA9uFh0+mHqz0bk4bb/a7WRY+NF7FlrhLsu3zOWdFgpfR8TPTfOfMTYHfQslDHjFLJIM8qGYLmXCSsOFvPlVTm59fuU5GyjSQX+gwQoa1WM/N/FgaVNxK3ny1y3lhKke3jEuZCX3Mn7WdoHjrRYhDteO6FfyeovmJyxvev0g9REtiT778fk4RY6Ip1gCx//fGWKoGaFGt4G8DietbCPCea7TpU78XxHF0OYLNiwiLbBcILj43QsOsqdJCusW8uKpahrQM/qlv+wETDUvLOsriyq8PbnX9owSVdizUlyY5Vs1/bOVDRl7+7YZ8WpC3X2xmGAvClAVRODHPEB1h1n5QjaQQclwrLkAavX3dBnYUQ5w1771mxk7IPxLNey6Ra29a6A8NTmjANm9njKJ9htZqIKlA5QPcCfZSLikuQNrwn6954VI4eP3CTrQeqapi+Rim+3UFYqueilRxuFUAk4OQZAKEjclx9+cu7BaHr7hVR/VAmwGmQWckvq3/bDWqFYxngI+cOKjQQ9PofNrRo/HVDLpGdubjD+i2RHFoHBlJm3N5Lt3aRhySKcopwlMhDIZ1u60MdrNO3pLGgmPeBLlEYAAAA=");
+      background-size: contain;
+      background-position: center;
+      background-repeat: no-repeat;
+      filter: blur(8px);
+      transform: scale(0.98);
+      opacity: 1;
+      transition: opacity 0.22s ease-out;
+      pointer-events: none;
+      z-index: 0;
+    }
+    .hero-mockup-wrap.is-loaded::before {
+      opacity: 0;
+    }
+    .hero-mockup-wrap picture {
+      position: relative;
+      z-index: 1;
+      display: block;
+    }
+    .action-gallery-section {
+      content-visibility: auto;
+      contain-intrinsic-size: auto 720px;
+    }
     .hero-mockup-wrap img {
       border-radius: 0;
       box-shadow: none;
@@ -2787,12 +2814,13 @@
       <!-- HERO MOCKUP 3D P0 -->
       <div class="hero-mockup-wrap">
         <picture>
-          <img src="assets/hero-mockup.webp" srcset="assets/hero-mobile-600-v1.webp 600w, assets/hero-mobile-720-v2.webp 720w, assets/hero-mobile-900-v1.webp 900w, assets/hero-mockup.webp 1024w" sizes="(max-width: 1012px) calc(100vw - 32px), 980px" alt="BagCraft PRO - +200 Canvas and Tote Bag Sewing Patterns 3D Mockup Bundle" width="1024" height="1024" loading="eager" fetchpriority="high">
+          <img id="hero-lcp-img" src="assets/hero-mockup.webp" srcset="assets/hero-mobile-600-v1.webp 600w, assets/hero-mobile-720-v2.webp 720w, assets/hero-mockup.webp 760w" sizes="(max-width: 1012px) calc(100vw - 20px), 780px" alt="BagCraft PRO - +200 Canvas and Tote Bag Sewing Patterns 3D Mockup Bundle" width="760" height="756" loading="eager" decoding="sync" fetchpriority="high" onload="this.closest('.hero-mockup-wrap').classList.add('is-loaded')">
         </picture>
         <div class="hero-badge-floating">
           <span>✔</span> 100% Scale Test Square on Every Pattern
         </div>
       </div>
+      <script>(function(){var i=document.getElementById('hero-lcp-img');if(i&&i.complete&&i.naturalWidth)i.closest('.hero-mockup-wrap').classList.add('is-loaded');})();</script>
 
       <!-- HERO CTA BOX (SIN PRECIO) -->
       <div class="hero-cta-box">
