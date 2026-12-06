@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
   <link rel="preconnect" href="https://track.bagcraftpatterns.online" crossorigin>
   <link rel="preconnect" href="https://connect.facebook.net" crossorigin>
-  <link rel="dns-prefetch" href="https://checkout.bagcraftpatterns.online">
+  <link rel="preconnect" href="https://pay.hotmart.com" crossorigin>
   <script src="https://track.bagcraftpatterns.online/api/t/tracker.js?tid=1274ff84-a705-4443-a73f-b2858cfae5ec" async></script>
   <link rel="preload" as="script" href="https://connect.facebook.net/en_US/fbevents.js">
   <link rel="preload" as="image" href="assets/hero-mockup.webp" imagesrcset="assets/hero-mobile-600-v1.webp 600w, assets/hero-mobile-720-v2.webp 720w, assets/hero-mockup.webp 760w" imagesizes="(max-width: 1012px) calc(100vw - 20px), 780px" fetchpriority="high" type="image/webp">
@@ -3487,7 +3487,7 @@
           </ul>
 
           <div class="checkout-btn">
-            <a href="https://checkout.bagcraftpatterns.online/o/bagcraft-master" target="_self" data-trk-checkout="true" data-checkout="true" class="btn-cta" style="background: linear-gradient(135deg, #15803D 0%, #116630 100%); color: #FFFFFF; max-width: 100%; font-size: 1.12rem; font-weight: 900; box-shadow: 0 8px 30px rgba(21, 128, 61, 0.55);">
+            <a href="https://pay.hotmart.com/R108285673S?off=tqffl0l3&amp;checkoutMode=10" target="_self" data-trk-checkout="true" data-checkout="true" class="btn-cta" style="background: linear-gradient(135deg, #15803D 0%, #116630 100%); color: #FFFFFF; max-width: 100%; font-size: 1.12rem; font-weight: 900; box-shadow: 0 8px 30px rgba(21, 128, 61, 0.55);">
               GET MASTER COLLECTION FOR $27 →
             </a>
           </div>
@@ -3604,7 +3604,7 @@
       </div>
 
       <div class="two-paths-cta">
-        <a href="https://checkout.bagcraftpatterns.online/o/bagcraft-master" target="_self" data-trk-checkout="true" data-checkout="true" class="btn-cta">
+        <a href="https://pay.hotmart.com/R108285673S?off=tqffl0l3&amp;checkoutMode=10" target="_self" data-trk-checkout="true" data-checkout="true" class="btn-cta">
           YES, UNLOCK ALL 200+ PATTERNS FOR $27 →
         </a>
       </div>
@@ -3809,10 +3809,10 @@
     // 4. LIVE PURCHASE TOAST CYCLER
     const buyers = [
       { name: "Linda M.", city: "Columbus, OH", prod: "Master Collection", initials: "LM", time: "2 minutes ago" },
-      { name: "Emily R.", city: "Portland, OR", prod: "Master Collection + Bumps", initials: "ER", time: "5 minutes ago" },
+      { name: "Emily R.", city: "Portland, OR", prod: "Master Collection", initials: "ER", time: "5 minutes ago" },
       { name: "Sarah K.", city: "Austin, TX", prod: "Master Collection", initials: "SK", time: "8 minutes ago" },
       { name: "Barbara K.", city: "Denver, CO", prod: "Master Collection", initials: "BK", time: "11 minutes ago" },
-      { name: "Jennifer L.", city: "Toronto, ON", prod: "Master Collection + Bumps", initials: "JL", time: "15 minutes ago" },
+      { name: "Jennifer L.", city: "Toronto, ON", prod: "Master Collection", initials: "JL", time: "15 minutes ago" },
       { name: "Megan D.", city: "Nashville, TN", prod: "Master Collection", initials: "MD", time: "19 minutes ago" }
     ];
 
@@ -3889,11 +3889,11 @@
         </div>
       </div>
 
-      <a href="https://checkout.bagcraftpatterns.online/o/bagcraft-master" target="_self" data-trk-checkout="true" data-checkout="true" class="upsell-btn-accept">
+      <a href="https://pay.hotmart.com/R108285673S?off=tqffl0l3&amp;checkoutMode=10" target="_self" data-trk-checkout="true" data-checkout="true" class="upsell-btn-accept">
         UPGRADE TO MASTER COLLECTION ($27) →
       </a>
 
-      <a href="https://checkout.bagcraftpatterns.online/o/bagcraft-starter" target="_self" data-trk-checkout="true" data-checkout="true" class="upsell-btn-decline">
+      <a href="https://pay.hotmart.com/A108319759B?off=zzqf1y8u&amp;checkoutMode=10" target="_self" data-trk-checkout="true" data-checkout="true" class="upsell-btn-decline">
         No thanks, I only want the 50-Pattern Basic Pack ($14.90)
       </a>
     </div>
@@ -3934,9 +3934,10 @@
     (function () {
       const storageKey = 'bagcraft_utm_storage';
       const checkoutSelector = 'a[data-trk-checkout="true"]';
-      const checkoutOrigin = 'https://checkout.bagcraftpatterns.online';
+      const checkoutOrigin = 'https://pay.hotmart.com';
       const accepted = key => /^utm_[a-z0-9_]+$/i.test(key)
-        || /^fbclid$/i.test(key);
+        || /^fbclid$/i.test(key)
+        || /^sck$/i.test(key);
 
       function merge(target, source) {
         for (const [key, value] of source) {
@@ -3966,9 +3967,7 @@
 
       function decorate(link, params) {
         const url = new URL(link.href, window.location.origin);
-        if (url.origin !== checkoutOrigin || !url.pathname.startsWith('/o/')) return;
-        url.searchParams.delete('xcod');
-        url.searchParams.delete('sck');
+        if (url.origin !== checkoutOrigin) return;
         for (const [key, value] of params) {
           if (!url.searchParams.has(key)) url.searchParams.set(key, value);
         }
